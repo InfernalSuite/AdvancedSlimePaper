@@ -149,9 +149,6 @@ public class SlimeLevelInstance extends ServerLevel {
                 settings,
                 dimensionKey,
                 levelStem,
-
-                false,
-                0L,
                 Collections.emptyList(),
                 true,
                 levelStemKey,

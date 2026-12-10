@@ -7,7 +7,6 @@ import net.kyori.adventure.key.Key;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.level.gamerules.GameRules;
-import org.spigotmc.SpigotWorldConfig;
 
 import java.nio.file.Path;
 
@@ -31,8 +30,6 @@ public class SlimePaperWorldConfig {
             PaperConfigurations paperConfigurations,
             MinecraftServer server
     ) {
-        SpigotWorldConfig spigotWorldConfig = new SpigotWorldConfig("asp-slimeworld", Key.key(FAKE_WORLD_KEY.getNamespace(), FAKE_WORLD_KEY.getPath()), false);
-
         GameRules gameRules = new GameRules(server.worldLoaderContext.dataConfiguration().enabledFeatures());
 
         Configurations.ContextMap contextMap = PaperConfigurations.createWorldContextMap(
@@ -45,7 +42,6 @@ public class SlimePaperWorldConfig {
                 Path.of("config", "advancedslimepaper"),
 
                 FAKE_WORLD_KEY,
-                spigotWorldConfig,
                 server.registryAccess(),
                 gameRules
         );

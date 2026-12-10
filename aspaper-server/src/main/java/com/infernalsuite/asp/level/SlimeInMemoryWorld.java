@@ -26,10 +26,14 @@ import it.unimi.dsi.fastutil.longs.Long2ObjectMap;
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
 import net.kyori.adventure.nbt.ListBinaryTag;
 import net.minecraft.SharedConstants;
+import net.minecraft.world.level.biome.BiomeManager;
+import net.minecraft.world.level.biome.CachedChunkBiomeResolver;
+import net.minecraft.world.level.biome.NoiseBiomeResolver;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.chunk.UpgradeData;
+import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.levelgen.densityfunction.SamplerContext;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.ticks.LevelChunkTicks;
@@ -102,8 +106,10 @@ public class SlimeInMemoryWorld implements SlimeWorld, SlimeWorldInstance {
                     0L, null, null, null);
 
             //Make SlimeProperties.DEFAULT_BIOME work
-            levelChunk.fillBiomesFromNoise(instance.getChunkSource().getGenerator().getBiomeSource().createResolver(
-                    instance.getChunkSource().randomState().createClimateSampler(SamplerContext.EMPTY_UNCACHED)));
+            RandomState randomState = instance.getChunkSource().randomState();
+            NoiseBiomeResolver noiseResolver = instance.getChunkSource().getGenerator().getBiomeSource()
+                    .createUncachedResolver(randomState);
+            levelChunk.fillBiomes(new CachedChunkBiomeResolver(levelChunk, noiseResolver, BiomeManager.obfuscateSeed(randomState.seed())));
 
         } else {
             levelChunk = SlimeChunkConverter.deserializeSlimeChunk(this.instance, chunk);

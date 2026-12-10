@@ -1,6 +1,6 @@
 --- a/ca/spottedleaf/moonrise/patches/chunk_system/scheduling/NewChunkHolder.java
 +++ b/ca/spottedleaf/moonrise/patches/chunk_system/scheduling/NewChunkHolder.java
-@@ -887,6 +_,12 @@
+@@ -892,6 +_,12 @@
              }
  
              if (chunk instanceof LevelChunk levelChunk) {
@@ -13,7 +13,7 @@
                  this.world.unload(levelChunk);
              }
  
-@@ -896,8 +_,11 @@
+@@ -901,8 +_,11 @@
          // unload entity data
          if (entityChunk != null) {
              final Completable<CompoundTag>[] entityWrite = new Completable[1];
@@ -27,7 +27,7 @@
              if (entityChunk.unload()) {
                  final ReentrantAreaLock.Node schedulingLock = this.scheduler.schedulingLockArea.lock(this.chunkX, this.chunkZ);
                  try {
-@@ -1682,6 +_,12 @@
+@@ -1693,6 +_,12 @@
          boolean canSaveChunk = !forceNoSaveChunk && (chunk != null && ((shutdown || chunk instanceof LevelChunk) && chunk.isUnsaved()));
          boolean canSavePOI = !forceNoSaveChunk && (poi != null && poi.isDirty());
          boolean canSaveEntities = entities != null;

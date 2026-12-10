@@ -1,6 +1,6 @@
 --- a/net/minecraft/server/level/ServerLevel.java
 +++ b/net/minecraft/server/level/ServerLevel.java
-@@ -608,8 +_,35 @@
+@@ -610,8 +_,33 @@
          this.playerTickingChunks.remove((LevelChunk)chunkHolder.getCurrentChunk());
      }
      // Paper end - chunk tick iteration
@@ -15,8 +15,6 @@
 +            final WorldGenSettings worldGenSettings, // CraftBukkit
 +            final ResourceKey<Level> dimension,
 +            final LevelStem levelStem,
-+            final boolean isDebug,
-+            final long biomeZoomSeed,
 +            final List<CustomSpawner> customSpawners,
 +            final boolean tickTime
 +            // Paper start - add parameters
@@ -30,7 +28,7 @@
 +    ) {
 +        //ASP start
 +        this(null, server, executor, levelStorage, worldGenSettings, dimension, levelStem,
-+                isDebug, biomeZoomSeed, customSpawners, tickTime, typeKey, env, gen, biomeProvider, savedDataStorage, loadedWorldData);
++                customSpawners, tickTime, typeKey, env, gen, biomeProvider, savedDataStorage, loadedWorldData);
 +    }
 +
 +    public ServerLevel(
@@ -60,7 +58,7 @@
          // CraftBukkit start
          // Paper start - per-world time
          if (!io.papermc.paper.configuration.GlobalConfiguration.get().time.affectsAllWorlds) {
-@@ -745,6 +_,12 @@
+@@ -747,6 +_,12 @@
          // Paper end - rewrite chunk system
          this.getCraftServer().addWorld(this.getWorld()); // CraftBukkit
      }

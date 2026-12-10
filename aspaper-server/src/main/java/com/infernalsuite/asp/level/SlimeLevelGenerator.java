@@ -3,10 +3,7 @@ package com.infernalsuite.asp.level;
 import com.infernalsuite.asp.api.world.properties.SlimeProperties;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.Holder;
-import net.minecraft.world.level.biome.Biome;
-import net.minecraft.world.level.biome.BiomeResolver;
-import net.minecraft.world.level.biome.BiomeSource;
-import net.minecraft.world.level.biome.Climate;
+import net.minecraft.world.level.biome.*;
 import net.minecraft.world.level.levelgen.FlatLevelSource;
 import net.minecraft.world.level.levelgen.flat.FlatLevelGeneratorSettings;
 
@@ -36,7 +33,7 @@ public class SlimeLevelGenerator extends FlatLevelSource {
             }
 
             @Override
-            public BiomeResolver createResolver(Climate.Sampler sampler) {
+            public NoiseBiomeResolver createResolver(Climate.Sampler sampler) {
                 return (_, _, _) -> biome;
             }
         };

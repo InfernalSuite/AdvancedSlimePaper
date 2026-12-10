@@ -59,13 +59,13 @@ public final class ChunkDataLoadTask implements CommonLoadTask {
         LevelChunkTicks<Fluid> fluidLevelChunkTicks = new LevelChunkTicks<>();
 
         return new ImposterProtoChunk(new LevelChunk(this.world, new ChunkPos(this.chunkX, this.chunkZ), UpgradeData.EMPTY, blockLevelChunkTicks, fluidLevelChunkTicks,
-                0L, null, chunk -> {}, null), true);
+                0L, null, chunk -> {}, null));
     }
 
     private ChunkAccess runOnMain(final SlimeChunk data) {
         try {
             LevelChunk chunk = this.world.slimeInstance.createChunk(chunkX, chunkZ, data);
-            return new ImposterProtoChunk(chunk, false);
+            return new ImposterProtoChunk(chunk);
         } catch (final Exception e) {
             LOGGER.error("Failed to parse main tasks for task {}, chunk data will be lost", this, e);
             return this.getEmptyChunk();
