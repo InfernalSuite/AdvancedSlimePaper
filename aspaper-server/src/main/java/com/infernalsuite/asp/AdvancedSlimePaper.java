@@ -18,6 +18,7 @@ import com.infernalsuite.asp.serialization.slime.reader.SlimeWorldReaderRegistry
 import com.infernalsuite.asp.skeleton.SkeletonSlimeWorld;
 import com.infernalsuite.asp.util.NmsUtil;
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
+import net.kyori.adventure.key.Key;
 import net.minecraft.server.level.ServerLevel;
 import org.bukkit.Bukkit;
 import org.bukkit.World;
@@ -42,6 +43,7 @@ public class AdvancedSlimePaper implements AdvancedSlimePaperAPI {
     private static final SlimeNMSBridge BRIDGE_INSTANCE = SlimeNMSBridge.instance();
 
     private final Map<String, SlimeWorldInstance> loadedWorlds = new ConcurrentHashMap<>();
+    private final Map<Key, SlimeWorldInstance> loadedWorldsByKey = new ConcurrentHashMap<>();
 
     static {
         System.setProperty("org.slf4j.simpleLogger.showShortLogName", "true");
@@ -162,6 +164,11 @@ public class AdvancedSlimePaper implements AdvancedSlimePaperAPI {
     }
 
     @Override
+    public SlimeWorldInstance getLoadedWorld(Key worldKey) {
+        return loadedWorldsByKey.get(worldKey);
+    }
+
+    @Override
     public List<SlimeWorldInstance> getLoadedWorlds() {
         return List.copyOf(loadedWorlds.values());
     }
@@ -243,9 +250,11 @@ public class AdvancedSlimePaper implements AdvancedSlimePaperAPI {
      */
     private void registerWorld(SlimeWorldInstance world) {
         this.loadedWorlds.put(world.getName(), world);
+        this.loadedWorldsByKey.put(world.getKey(), world);
     }
 
-    public void onWorldUnload(String name) {
-        this.loadedWorlds.remove(name);
+    public void onWorldUnload(World world) {
+        this.loadedWorlds.remove(world.getName());
+        this.loadedWorldsByKey.remove(world.getKey());
     }
 }

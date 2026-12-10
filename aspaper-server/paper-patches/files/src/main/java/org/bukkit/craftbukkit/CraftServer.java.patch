@@ -4,7 +4,7 @@
              return false;
          }
  
-+        com.infernalsuite.asp.AdvancedSlimePaper.instance().onWorldUnload(world.getName()); // ASP - Remove unloaded world from map
++        com.infernalsuite.asp.AdvancedSlimePaper.instance().onWorldUnload(world); // ASP - Remove unloaded world from map
 +
          try {
              if (save) {

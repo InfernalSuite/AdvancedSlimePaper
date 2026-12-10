@@ -20,6 +20,7 @@ import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.*;
 import org.bukkit.block.Biome;
 import org.bukkit.command.CommandSender;
+import org.incendo.cloud.annotation.specifier.Quoted;
 import org.incendo.cloud.annotations.*;
 import org.incendo.cloud.paper.util.sender.Source;
 import org.jetbrains.annotations.Nullable;
@@ -42,7 +43,7 @@ public class CreateWorldCmd extends SlimeCommand {
     @Permission("swm.createworld")
     public CompletableFuture<Void> createWorld(
             Source sender,
-            @Argument(value = "world") String worldName,
+            @Quoted @Argument(value = "world") String worldName,
             @Argument(value = "data-source") NamedSlimeLoader loader,
             @Flag(value = "biome") @Nullable NamespacedKey biome,
             @Flag(value = "environment") @Nullable String environment

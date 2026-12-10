@@ -8,6 +8,7 @@ import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Bukkit;
 import org.bukkit.World;
 import org.bukkit.command.CommandSender;
+import org.incendo.cloud.annotation.specifier.Quoted;
 import org.incendo.cloud.annotations.Argument;
 import org.incendo.cloud.annotations.Command;
 import org.incendo.cloud.annotations.CommandDescription;
@@ -32,7 +33,7 @@ public class CloneWorldCmd extends com.infernalsuite.asp.plugin.commands.SlimeCo
     @CommandDescription("Clones a world")
     @Permission("swm.cloneworld")
     public CompletableFuture<Void> cloneWorld(Source sender, @Argument(value = "template-world") com.infernalsuite.asp.plugin.commands.parser.NamedWorldData templateWorld,
-                                              @Argument(value = "world-name") String worldName,
+                                              @Quoted @Argument(value = "world-name") String worldName,
                                               @Argument(value = "new-data-source") @Nullable com.infernalsuite.asp.plugin.commands.parser.NamedSlimeLoader slimeLoader) {
         World world = Bukkit.getWorld(worldName);
 

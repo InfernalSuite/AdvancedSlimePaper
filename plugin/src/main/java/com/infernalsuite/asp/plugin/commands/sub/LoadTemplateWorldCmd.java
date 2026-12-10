@@ -11,6 +11,7 @@ import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Bukkit;
 import org.bukkit.World;
 import org.bukkit.command.CommandSender;
+import org.incendo.cloud.annotation.specifier.Quoted;
 import org.incendo.cloud.annotations.Argument;
 import org.incendo.cloud.annotations.Command;
 import org.incendo.cloud.annotations.CommandDescription;
@@ -34,7 +35,7 @@ public class LoadTemplateWorldCmd extends com.infernalsuite.asp.plugin.commands.
     @CommandDescription("Creates a temporary world using another as a template. This world will never be stored.")
     @Permission("swm.loadworld.template")
     public CompletableFuture<Void> onCommand(Source source, @Argument(value = "template-world") com.infernalsuite.asp.plugin.commands.parser.NamedWorldData templateWorldData,
-                                             @Argument(value = "world-name") String worldName) {
+                                             @Quoted @Argument(value = "world-name") String worldName) {
         CommandSender sender = source.source();
         World world = Bukkit.getWorld(worldName);
 

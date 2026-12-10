@@ -9,8 +9,10 @@ import com.infernalsuite.asp.api.world.properties.SlimePropertyMap;
 import com.infernalsuite.asp.pdc.AdventurePersistentDataContainer;
 import com.infernalsuite.asp.serialization.slime.SlimeSerializer;
 import it.unimi.dsi.fastutil.longs.Long2ObjectMap;
+import net.kyori.adventure.key.Key;
 import net.kyori.adventure.nbt.BinaryTag;
 import net.kyori.adventure.nbt.CompoundBinaryTag;
+import org.bukkit.NamespacedKey;
 import org.bukkit.persistence.PersistentDataContainer;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -18,11 +20,13 @@ import org.jetbrains.annotations.Nullable;
 import java.io.IOException;
 import java.util.Collection;
 import java.util.List;
+import java.util.Locale;
 import java.util.Objects;
 import java.util.concurrent.ConcurrentMap;
 
 public final class SkeletonSlimeWorld implements SlimeWorld {
     private final String name;
+    private final Key key;
     private final @Nullable SlimeLoader loader;
     private final boolean readOnly;
     private final Long2ObjectMap<SlimeChunk> chunkStorage;
@@ -40,6 +44,7 @@ public final class SkeletonSlimeWorld implements SlimeWorld {
             SlimePropertyMap slimePropertyMap,
             int dataVersion
     ) {
+        this.key = NamespacedKey.minecraft(name.toLowerCase(Locale.ENGLISH).replace(" ", "_"));
         this.name = name;
         this.loader = loader;
         this.readOnly = readOnly;
@@ -53,6 +58,11 @@ public final class SkeletonSlimeWorld implements SlimeWorld {
     @Override
     public String getName() {
         return this.name;
+    }
+
+    @Override
+    public Key getKey() {
+        return this.key;
     }
 
     @Override

@@ -23,6 +23,7 @@ import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.*;
 import org.bukkit.block.Biome;
+import org.incendo.cloud.annotation.specifier.Quoted;
 import org.incendo.cloud.annotations.*;
 import org.incendo.cloud.paper.util.sender.Source;
 import org.jetbrains.annotations.Nullable;
@@ -45,7 +46,7 @@ public class AddWorldCmd extends SlimeCommand {
     @Permission("swm.addworld")
     public CompletableFuture<Void> addWorld(
             Source sender,
-            @Argument(value = "world") String worldName,
+            @Quoted @Argument(value = "world") String worldName,
             @Argument(value = "data-source") NamedSlimeLoader loader
     ) {
         if (commandManager.getWorldsInUse().contains(worldName)) {

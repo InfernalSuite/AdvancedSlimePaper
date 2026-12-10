@@ -13,6 +13,7 @@ import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
+import org.incendo.cloud.annotation.specifier.Quoted;
 import org.incendo.cloud.annotations.Argument;
 import org.incendo.cloud.annotations.Command;
 import org.incendo.cloud.annotations.CommandDescription;
@@ -44,9 +45,9 @@ public class ImportWorldCmd extends com.infernalsuite.asp.plugin.commands.SlimeC
     @Permission("swm.importworld")
     @RawArgs
     public CompletableFuture<Void> importWorld(Source source, String[] args,
-                                               @Argument(value = "path-to-world") String pathToWorld,
+                                               @Quoted @Argument(value = "path-to-world") String pathToWorld,
                                                @Argument(value = "data-source") com.infernalsuite.asp.plugin.commands.parser.NamedSlimeLoader loader,
-                                               @Argument(value = "new-world-name") String newWorldName) {
+                                               @Quoted @Argument(value = "new-world-name") String newWorldName) {
         CommandSender sender = source.source();
         File worldDir = getWorldFolder(pathToWorld);
 

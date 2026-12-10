@@ -3,6 +3,7 @@ package com.infernalsuite.asp.api.world;
 import com.infernalsuite.asp.api.world.properties.SlimePropertyMap;
 import com.infernalsuite.asp.api.exceptions.WorldAlreadyExistsException;
 import com.infernalsuite.asp.api.loaders.SlimeLoader;
+import net.kyori.adventure.key.Key;
 import net.kyori.adventure.nbt.BinaryTag;
 import net.kyori.adventure.nbt.CompoundBinaryTag;
 import org.bukkit.persistence.PersistentDataHolder;
@@ -23,6 +24,13 @@ public interface SlimeWorld extends PersistentDataHolder {
      * @return The name of the world.
      */
     String getName();
+
+    /**
+     * Returns the key of the world
+     *
+     * @return The key of the world
+     */
+    Key getKey();
 
     /**
      * Returns the {@link SlimeLoader} used

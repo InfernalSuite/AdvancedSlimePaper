@@ -19,6 +19,7 @@ import com.infernalsuite.asp.api.world.SlimeWorld;
 import com.infernalsuite.asp.api.world.SlimeWorldInstance;
 import com.infernalsuite.asp.api.world.properties.SlimePropertyMap;
 import io.papermc.paper.world.saveddata.PaperWorldPDC;
+import net.kyori.adventure.key.Key;
 import net.kyori.adventure.nbt.BinaryTag;
 import net.kyori.adventure.nbt.CompoundBinaryTag;
 import it.unimi.dsi.fastutil.longs.Long2ObjectMap;
@@ -78,6 +79,11 @@ public class SlimeInMemoryWorld implements SlimeWorld, SlimeWorldInstance {
     @Override
     public String getName() {
         return this.instance.getMinecraftWorld().serverLevelData.getLevelName();
+    }
+
+    @Override
+    public Key getKey() {
+        return this.instance.getMinecraftWorld().getWorld().getKey();
     }
 
     @Override

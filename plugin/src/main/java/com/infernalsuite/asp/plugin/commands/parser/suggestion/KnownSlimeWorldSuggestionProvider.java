@@ -19,6 +19,7 @@ public class KnownSlimeWorldSuggestionProvider implements SuggestionProvider<Sou
                         .getWorlds()
                         .keySet()
                         .stream()
+                        .map(SuggestionUtil::quoteIfNeeded)
                         .map(Suggestion::suggestion)
                         .toList()
         );

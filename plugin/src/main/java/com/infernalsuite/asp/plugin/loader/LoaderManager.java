@@ -8,6 +8,7 @@ import com.infernalsuite.asp.loaders.mongo.MongoLoader;
 import com.infernalsuite.asp.loaders.mysql.MysqlLoader;
 import com.infernalsuite.asp.loaders.redis.RedisLoader;
 import com.mongodb.MongoException;
+import com.zaxxer.hikari.pool.HikariPool;
 import io.lettuce.core.RedisException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -41,7 +42,7 @@ public class LoaderManager {
                         mysqlConfig.getDatabase(), mysqlConfig.isUsessl(),
                         mysqlConfig.getUsername(), mysqlConfig.getPassword()
                 ));
-            } catch (final SQLException ex) {
+            } catch (final SQLException | HikariPool.PoolInitializationException ex) {
                 LOGGER.error("Failed to establish connection to the MySQL server:", ex);
             }
         }

@@ -9,6 +9,7 @@ import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Bukkit;
 import org.bukkit.World;
 import org.bukkit.command.CommandSender;
+import org.incendo.cloud.annotation.specifier.Quoted;
 import org.incendo.cloud.annotations.Argument;
 import org.incendo.cloud.annotations.Command;
 import org.incendo.cloud.annotations.CommandDescription;
@@ -39,7 +40,7 @@ public class DeleteWorldCmd extends com.infernalsuite.asp.plugin.commands.SlimeC
     @Permission("swm.deleteworld")
     @RawArgs
     public CompletableFuture<Void> deleteWorld(Source source, String[] args,
-                                               @Argument(value = "world", suggestions = "known-slime-worlds") String worldName,
+                                               @Quoted @Argument(value = "world", suggestions = "known-slime-worlds") String worldName,
                                                @Argument(value = "data-source") @Nullable com.infernalsuite.asp.plugin.commands.parser.NamedSlimeLoader dataSource) {
         CommandSender sender = source.source();
         World world = Bukkit.getWorld(worldName);
