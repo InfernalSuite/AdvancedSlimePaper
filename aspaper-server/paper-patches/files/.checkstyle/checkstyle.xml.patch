@@ -1,0 +1,18 @@
+--- a/.checkstyle/checkstyle.xml
++++ b/.checkstyle/checkstyle.xml
+@@ -4,10 +_,14 @@
+ <module name="Checker">
+     <!--minecraft sources are decompiled and still maintained as patches, so we don't control their format-->
+     <module name="BeforeExecutionExclusionFileFilter">
+-        <property name="fileNamePattern" value="[\\/]paper-server[\\/]src[\\/]minecraft[\\/]"/>
++        <property name="fileNamePattern" value="[\\/]aspaper-server[\\/]src[\\/]minecraft[\\/]"/>
+     </module>
+     <!--generated sources are written by the generator, so we don't control their format-->
+     <module name="BeforeExecutionExclusionFileFilter">
+         <property name="fileNamePattern" value="[\\/]paper-server[\\/]src[\\/]generated[\\/]"/>
++    </module>
++    <!--ASP sources are not yet migrated to Paper's checkstyle rules-->
++    <module name="BeforeExecutionExclusionFileFilter">
++        <property name="fileNamePattern" value="[\\/]aspaper-server[\\/]src[\\/]main[\\/]java[\\/]com[\\/]infernalsuite[\\/]asp[\\/]"/>
+     </module>
+ </module>
