@@ -16,4 +16,4 @@ paper-api/
 paper-api-generator/
 aspaper-server/.gradle/
 
-.checkstyle
+/.checkstyle/
