@@ -1,5 +1,7 @@
 package com.infernalsuite.asp.serialization.anvil;
 
+import com.infernalsuite.asp.api.AdvancedSlimePaperAPI;
+import com.infernalsuite.asp.api.SlimeNMSBridge;
 import com.infernalsuite.asp.util.Util;
 import com.infernalsuite.asp.api.SlimeDataConverter;
 import com.infernalsuite.asp.api.exceptions.InvalidWorldException;
@@ -376,6 +378,13 @@ public class AnvilWorldReader implements com.infernalsuite.asp.serialization.Sli
 
             sectionArray[index - minSectionY] = new SlimeChunkSectionSkeleton(blockStatesTag, biomesTag, blockLightArray, skyLightArray);
             hasSection = true;
+        }
+
+        for (int i = 0; i < sectionArray.length; i++) {
+            if(sectionArray[i] == null) {
+                LOGGER.warn("World is missing section {} in chunk x={} z={}, adding air", i, chunkX, chunkZ);
+                sectionArray[i] = new SlimeChunkSectionSkeleton(null, null, null, null);
+            }
         }
 
         Map<String, BinaryTag> extraTag = new HashMap<>();
